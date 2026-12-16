@@ -40,16 +40,8 @@ h1 span{color:var(--blue)}
 .actions .primary{background:var(--blue);color:white;padding:14px 23px;font-weight:500}
 .actions .primary:hover{background:#1137c8}
 .down{transform:rotate(90deg)}
-.instrument{position:relative;align-self:stretch;min-width:0}
-#artwork{position:absolute;inset:0 -20% 4% -15%;display:grid;place-items:center}
-#artwork canvas,#artwork img{width:100%;height:100%;object-fit:contain;position:absolute}
-figcaption{position:absolute;left:52%;transform:translateX(-50%);bottom:22px;gap:14px;white-space:nowrap}
-figcaption button,#close{width:34px;height:34px;border-radius:100%;display:grid;place-items:center;background:#ffffffad;border:1px solid #cdd6e7}
-figcaption button:hover{background:white;border-color:var(--blue)}
 .back{transform:rotate(180deg)}
-#caption{font-size:11px;color:var(--sub);letter-spacing:.07em;min-width:150px;text-align:center}
-#motion{border-color:transparent;background:none;margin-left:-10px}
-#motion svg{width:14px;stroke-width:3}
+#close{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
 .section{padding:62px 0 88px}
 .row,.bottom{justify-content:space-between;gap:20px}
 .row{margin-bottom:32px}
@@ -111,8 +103,6 @@ nav.open{display:grid;gap:0}nav a{padding:10px 0}
 h1{font-size:clamp(42px,13.9vw,84px);margin:14px 0 17px -.035em}
 .bio p,.bio .affiliation{max-width:100%}.bio p{font-size:18px}
 .actions{margin-top:22px;gap:23px}.actions .primary{padding:12px 20px}
-.instrument{height:min(95vw,460px)}#artwork{inset:-4% -14% 5%}
-figcaption{left:50%;bottom:15px;gap:9px}
 .section{padding:43px 0 58px}.row{margin-bottom:22px;flex-wrap:wrap;gap:18px}
 .filters{gap:5px}.filters button{padding:7px 13px;font-size:13px}
 li a{position:relative;display:block;padding:22px 0}li svg{position:absolute;top:22px;right:0}
@@ -121,6 +111,52 @@ li h3{margin-top:10px}footer{padding-top:48px}.bottom{font-size:12px;gap:10px}
 @media(max-width:570px){.cards{grid-template-columns:1fr}h3{font-size:23px}article .label{margin-top:16px}.row{align-items:flex-start;flex-direction:column}}
 @media(max-width:360px){.contact{display:none}.bottom{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
-#artwork canvas{animation:precess 12s ease-in-out infinite alternate;transform-origin:50% 49%}
-#artwork.paused canvas{animation-play-state:paused}
-@keyframes precess{from{transform:rotate(-3deg) scale(.98)}to{transform:rotate(5deg) scale(1.035)}}
+
+/* Melbourne Virus, a synchronized five-view film. */
+header,.hero,#viewer{color:#f6f8ff;background:#060b1b;--blue:#91baff}
+.bar{border-color:#ffffff21}
+.brand img{filter:brightness(1.7) saturate(.6)}
+.contact{border-color:#ffffff54}
+.contact:hover{background:#ffffff0c}
+.hero{background:radial-gradient(ellipse 46% 85% at 75% 48%,#171d42 0%,#0a122b 50%,transparent 94%),#060b1b;border:0}
+.bio p{color:#d3d9e9}
+.bio .affiliation{color:#a3afca}
+.actions .primary{background:#335eee}
+.actions .primary:hover{background:#446dfa}
+#frames{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.instrument{position:relative;min-width:0;align-self:stretch}
+#artwork{width:min(118%,min(57vw,800px));aspect-ratio:770/560;position:absolute;left:52%;top:46%;transform:translate(-50%,-50%);background:radial-gradient(ellipse 45% 65% at 50% 50%,#a3466540,transparent 76%)}
+#sky,#views{position:absolute;inset:0;width:100%;height:100%}
+#sky{mask-image:radial-gradient(ellipse closest-side,#000 85%,transparent 100%)}
+.sample{position:absolute;display:grid;place-items:center;border-radius:50%;aspect-ratio:1;width:22%;transform:translate(-50%,-50%);transition:top .6s,left .6s,width .6s;isolation:isolate;background:#06091a;box-shadow:0 0 0 1px #99caff55,0 0 0 5px #060b1b98,0 0 0 6px #8699ee32,0 0 33px #438cff35}
+.sample canvas{width:100%;height:100%;border-radius:50%;mix-blend-mode:screen;transition:transform .32s}
+.sample-3 canvas{mask-image:radial-gradient(closest-side,#000 81%,transparent 100%)}
+.sample:focus-visible,.sample:hover{box-shadow:0 0 0 1px #bedcff,0 0 26px #648dff8a}
+.sample[data-slot="0"]{width:44%;left:50%;top:50%;z-index:1;cursor:zoom-in;background:#100d1f;box-shadow:0 0 0 1px #ffbc8c33,0 0 50px #ff703023,0 0 100px #ec655320}
+.sample[data-slot="1"]{left:16.7%;top:33%}
+.sample[data-slot="2"]{left:78.4%;top:20.5%}
+.sample[data-slot="3"]{left:83.3%;top:67%}
+.sample[data-slot="4"]{left:21.6%;top:79.5%}
+figcaption{position:absolute;left:52%;bottom:23px;transform:translateX(-50%);gap:10px;white-space:nowrap}
+figcaption button{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;color:#c6d4f1;border:1px solid #abbbfc45;background:#0c1335b0}
+figcaption button:hover{color:#fff;background:#263659;border-color:#aac9ff}
+#caption{color:white;font-size:13px;letter-spacing:.12em;text-transform:none;padding:0 6px}
+#motion,#expand{background:transparent;border-color:transparent}
+#motion svg{width:14px;stroke-width:3}
+#expand{margin-left:-8px}
+#viewer{border-radius:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:radial-gradient(ellipse at center,#171d42,#030711 78%)}
+#viewer .instrument{width:100%;height:100%}
+#viewer #artwork{left:50%;width:min(100%,123dvh,1280px)}
+#viewer figcaption{left:50%;bottom:4%}
+#viewer [data-slot="0"]{cursor:zoom-out}
+@media(max-width:1100px){#artwork{width:112%;left:50%}figcaption{left:50%;bottom:7%}}
+@media(max-width:740px){
+  nav{background:#060b1b;border-color:#ffffff26}
+  .hero{background:radial-gradient(ellipse 75% 32% at 50% 76%,#171d42,transparent),#060b1b}
+  .instrument{height:min(91vw,520px);margin:10px 0 0}
+  #artwork{top:44%;width:min(112%,614px)}
+  #viewer .instrument{margin:0}
+  figcaption{gap:6px;bottom:6%}
+  #caption{font-size:12px;letter-spacing:.05em}
+}
+@media(max-height:490px){#viewer #artwork{top:41%;width:min(100%,106dvh)}}

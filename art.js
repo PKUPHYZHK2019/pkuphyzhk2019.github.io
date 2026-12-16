@@ -3,51 +3,57 @@ function randomSeries(seed) {
   return () => ((seed = Math.imul(seed,1664525) + 1013904223 >>> 0) / 4294967296)
 }
 const {cos,sin,PI,sqrt,pow,exp}=Math, tau=PI*2
-function drawField(canvas, mode, t) {
-  const ctx=canvas.getContext('2d')
-  const rnd=randomSeries(3481)
-  const w=canvas.width, h=canvas.height
-  ctx.resetTransform()
-  ctx.clearRect(0,0,w,h)
-  ctx.translate(w*.497,h*.485)
-  const scale=Math.min(w/720,h/540)
-  ctx.scale(scale,scale)
-  ctx.rotate(-.42)
-  const a=t*.12
-  ctx.lineWidth=.7
-  for(let i=0;i<5;i++){
+// Decorative orbital paths behind the five original views.
+function drawSky(canvas){
+  const ctx=canvas.getContext('2d'),rng=randomSeries(91)
+  ctx.scale(2,2)
+  ctx.translate(385,280)
+  const dot=(x,y,r,c)=>{
+    ctx.fillStyle=c
     ctx.beginPath()
-    ctx.ellipse(0,0,266+i*13,62+22*i,.11*i-.18,0,tau)
-    ctx.strokeStyle='rgba(63,103,235,'+(.42-i*.046)+')'
+    ctx.arc(x,y,r,0,tau)
+    ctx.fill()
+  }
+  const ring=(rx,ry,tilt,color,dash=[])=>{
+    ctx.beginPath()
+    ctx.ellipse(0,0,rx,ry,tilt,0,tau)
+    ctx.strokeStyle=color
+    ctx.setLineDash(dash)
+    ctx.lineWidth=.85
     ctx.stroke()
   }
-  for(let i=0;i<3000;i++){
-    const ang=tau*rnd(), len=163+pow(rnd(),2)*184
-    const r=.3+pow(rnd(),6)*1.7
-    ctx.fillStyle=i%6===0?'#1641b675':'#486dfc49'
-    ctx.fillRect(len*cos(ang),len*.75*sin(ang),r,r)
+  for(let i=0;i<3900;i++){
+    const theta=rng()*tau, r=.5+.64*rng()
+    const x=r*340*cos(theta),y=r*250*sin(theta)
+    dot(x,y,.15+rng()**5*1.2,'rgba(143,183,255,'+rng()*.56*Math.max(0,1.2-r)*2+')')
   }
-  const colors=['#092b9c','#1841d4','#244bef','#3766fb','#698cff','#96b8ff','#c6d5ff']
-  for(let i=0;i<34000;i++){
-    const u=(i+.5)/34000, v=Math.acos(2*u-1)
-    const p=i*2.3999632297+a, sv=sin(v),cv=cos(v)
-    const wave=sin(5*v+2.5*sin(p*2+a)*sv+t*.18)
-    const radial=mode===0?161+25*wave+12*cos(4*p+v)*sv:mode===1?125+62*cos(4*v+t*.23):141+48*sin(3*p+v*4)*sv
-    const d=radial+(rnd()-.5)*(7+48*pow(rnd(),5))
-    const x=d*sv*cos(p),y=d*cv,z=d*sv*sin(p)
-    const size=.8+rnd()*1.3+(z+180)*.0023
-    const bright=2.4+wave*1.8+1.4*sin(11*v+sv*3*sin(p*2))-.008*y-.005*x
-    ctx.fillStyle=colors[Math.max(0,Math.min(6,Math.floor(bright)))]
-    ctx.globalAlpha=.45+.5*rnd()
-    ctx.fillRect(x,y,size,size)
+  for(let i=0;i<1800;i++){
+    const a=rng()*tau,r=270+33*(rng()+rng()+rng()-1.5)
+    dot(r*cos(a),r*.53*sin(a)-.33*r*cos(a),.3+rng()**5,'rgba(134,165,255,'+rng()*.54+')')
   }
-  ctx.globalAlpha=1
-  for(let i=0;i<4100;i++){
-    const k=rnd()*2-1, u=rnd(),x=k*355
-    const y=42*sin(k*3.7+a)-34*k+((rnd()+rnd()+rnd())-1.5)*(8+u*u*105)
-    ctx.fillStyle=i%6?'#2348e398':'#fff'
-    const r=.4+2*rnd()
-    ctx.fillRect(x,y,r,r)
+  ring(314,205,-.15,'#87b1ff73')
+  ring(321,211,-.15,'#7b9bf966',[1,7])
+  ring(347,141,-.39,'#8f9df552')
+  ring(285,179,.29,'#b396ff45')
+  ring(192,192,0,'#b3c5fd55',[1,6])
+  ring(184,184,0,'#b3c5fd38')
+  for(let i=0;i<120;i++){
+    const a=tau*i/120
+    ctx.beginPath()
+    ctx.moveTo(175*cos(a),175*sin(a))
+    const r=i%10?178:183
+    ctx.lineTo(r*cos(a),r*sin(a))
+    ctx.strokeStyle=i%10?'#a1bfff66':'#b8ceffbc'
+    ctx.stroke()
+  }
+  for(let i=0;i<13;i++){
+    const a=tau*i/13+.12
+    const x=314*cos(a)*cos(-.15)-205*sin(a)*sin(-.15)
+    const y=205*sin(a)*cos(-.15)+314*cos(a)*sin(-.15)
+    ctx.shadowColor='#7098ff'
+    ctx.shadowBlur=11
+    dot(x,y,1.4+rng()*1.1,i%3?'#aedcff':'#ffbe8c')
+    ctx.shadowBlur=0
   }
 }
 
