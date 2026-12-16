@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hankai Zhang — Ultrafast physics &amp; scientific computing</title>
+  <meta name="description" content="Hankai Zhang, PhD candidate at EPFL and the Paul Scherrer Institute. Ultrafast light–matter interactions, computational imaging and machine learning for science.">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./art.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="scholar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m0 10 12-9 12 9-5.1 3.85a7.5 7.5 0 0 0-13.8 0Z"/><circle cx="12" cy="16.5" r="6.3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.2.8-1.5-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 1-.4 3.3 1.2a11.7 11.7 0 0 1 6 0c2.3-1.6 3.3-1.2 3.3-1.2.7 1.6.3 2.8.1 3.1.8.8 1.3 1.8 1.3 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .4.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="./mark.svg" alt="" width="39" height="39">Hankai Zhang</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a>
+    </nav>
+    <a class="contact" href="mailto:hankai.zhang@epfl.ch">Get in touch <svg><use href="#out"/></svg></a>
+    <button id="menu" type="button" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="about" aria-labelledby="name">
+    <div class="wrap intro">
+      <div class="bio">
+        <div class="label"><span class="dot"></span>PhD candidate &nbsp;·&nbsp; EPFL &amp; PSI</div>
+        <h1 id="name">Hankai Zhang<span>.</span></h1>
+        <p>I study how ultrafast laser pulses reshape matter at the nanoscale. My work brings together X-ray experiments, large-scale simulations and machine learning.</p>
+        <p class="affiliation">Based at <a href="https://www.epfl.ch/en/">EPFL</a> and the <a href="https://www.psi.ch/en">Paul Scherrer Institute</a> in Switzerland.</p>
+        <div class="actions">
+          <a class="primary" href="#research">Explore research <svg class="down"><use href="#go"/></svg></a>
+          <a href="https://scholar.google.com/citations?user=vXRKCF8AAAAJ&amp;hl=en"><svg><use href="#scholar"/></svg>Google Scholar</a>
+          <a href="https://github.com/PKUPHYZHK2019"><svg><use href="#git"/></svg>GitHub</a>
+        </div>
+      </div>
+      <figure class="instrument" aria-label="Interactive illustrations">
+        <div id="artwork">
+          <canvas id="hero-art" role="img" aria-label="Abstract blue nanoparticle made of thousands of points"></canvas>
+        </div>
+        <figcaption>
+          <button type="button" id="previous" aria-label="Previous illustration"><svg class="back"><use href="#go"/></svg></button>
+          <span id="caption" aria-live="polite">01 &nbsp;/&nbsp; Particle field</span>
+          <button type="button" id="next" aria-label="Next illustration"><svg><use href="#go"/></svg></button>
+          <button type="button" id="motion" aria-label="Pause motion"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="research" class="wrap section" aria-labelledby="research-title">
+    <div class="row">
+      <h2 id="research-title">Research</h2>
+      <div class="filters" role="group" aria-label="Filter research">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="physics" aria-pressed="false">Physics</button>
+        <button type="button" data-filter="computing" aria-pressed="false">Computing</button>
+      </div>
+    </div>
+    <div class="cards">
+      <article data-kind="physics">
+        <div class="media"><canvas data-art="pulse" aria-hidden="true"></canvas></div>
+        <div class="label">Ultrafast physics</div>
+        <h3>Imaging before radiation damage</h3>
+        <p>How fast must we take an X-ray snapshot to see a nanoparticle before the pulse changes it?</p>
+        <div class="story" hidden>
+          <p>At SwissFEL, I study how intense X-ray pulses interact with sodium iodide nanoparticles. We saw less electronic damage with 500-attosecond pulses than with high-fluence 15-femtosecond pulses.</p>
+          <p>I built a pipeline for reconstructing single-particle images and estimating scattering strength. In parallel, I used Monte Carlo simulations to study how stimulated emission changes the signal as the pulse duration varies.</p>
+        </div>
+      </article>
+      <article data-kind="physics">
+        <div class="media"><canvas data-art="atoms" aria-hidden="true"></canvas></div>
+        <div class="label">Computational physics</div>
+        <h3>From laser heating to atomic motion</h3>
+        <p>What happens to a gold core and its silica shell in the first trillionths of a second after a laser pulse?</p>
+        <div class="story" hidden>
+          <p>I connect a model of energy absorption to simulations of millions of atoms. I then calculate how the evolving structure would scatter X-rays and compare those predictions with time-resolved measurements at SwissFEL.</p>
+          <p>When the simulated shell began expanding too early, I tested how pressure was distributed across the gold–silica interface. That model choice mattered for the timing of expansion.</p>
+        </div>
+      </article>
+      <article data-kind="computing">
+        <div class="media"><canvas data-art="diffraction" aria-hidden="true"></canvas></div>
+        <div class="label">Computational imaging</div>
+        <h3>What missing pixels hide</h3>
+        <p>When a reconstruction misses a feature, did the detector lose the information or did the algorithm miss it?</p>
+        <div class="story" hidden>
+          <p>I compare reconstruction algorithms against a statistical limit for detecting internal features in nanoparticles. Using the same noisy measurements for both lets me isolate the errors introduced by the algorithms.</p>
+          <p>I also study how much information different parts of a diffraction pattern carry. The outer rings can preserve fine details even when the center is missing.</p>
+        </div>
+      </article>
+      <article data-kind="computing">
+        <div class="media"><canvas data-art="search" aria-hidden="true"></canvas></div>
+        <div class="label">AI for science</div>
+        <h3>Discovering new imaging algorithms</h3>
+        <p>Can a language model propose a better way to reconstruct an image, and how do we know when it succeeds?</p>
+        <div class="story" hidden>
+          <p>I build systems in which a language model proposes algorithms and a physics-based evaluator tests them across imaging tasks, including CT, MRI and X-ray imaging.</p>
+          <p>The central challenge is separating genuine gains from random variation. I develop statistical methods to make comparisons less noisy and decide when the evidence justifies further testing.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap section papers" id="publications" aria-labelledby="pub-title">
+    <div class="row"><h2 id="pub-title">Selected publications</h2><a class="textlink" href="https://scholar.google.com/citations?user=vXRKCF8AAAAJ&amp;hl=en">Google Scholar <svg><use href="#out"/></svg></a></div>
+    <ol>
+      <li><a href="https://doi.org/10.1038/s41467-026-74442-w"><time>2026</time><div><h3>Dichography: two-frame ultrafast imaging from a single diffraction pattern</h3><p>Nature Communications · L. Hecht, …, <strong>H. Zhang</strong>, …, A. Colombo</p></div><svg><use href="#out"/></svg></a></li>
+      <li><a href="https://doi.org/10.1038/s41586-025-09911-1"><time>2026</time><div><h3>Coherent nonlinear X-ray four-photon interaction with core-shell electrons</h3><p>Nature · A. S. Morillo-Candas, …, <strong>H. Zhang</strong>, …, G. Knopp</p></div><svg><use href="#out"/></svg></a></li>
+      <li><a href="https://doi.org/10.1039/D6FD00069J"><time>2026</time><div><h3>Time-resolved core-level photoelectron spectroscopy of glycine fragmentation: a case study on the capabilities and limitations of site-selective probes at XFELs</h3><p>Faraday Discussions · A. Sarracini, …, <strong>H. Zhang</strong>, …, A. Al-Haddad</p></div><svg><use href="#out"/></svg></a></li>
+      <li><a href="https://doi.org/10.1107/S160057752500774X"><time>2025</time><div><h3>High magnification optical imaging systems for the characterization of soft X-ray focii</h3><p>Journal of Synchrotron Radiation · A. Al Haddad, …, <strong>H. Zhang</strong> and C. Bostedt</p></div><svg><use href="#out"/></svg></a></li>
+      <li><a href="https://doi.org/10.1038/s41467-021-25770-6"><time>2021</time><div><h3>Quantum state tomography of molecules by ultrafast diffraction</h3><p>Nature Communications · M. Zhang, S. Zhang, Y. Xiong, <strong>H. Zhang</strong> et al.</p></div><svg><use href="#out"/></svg></a></li>
+    </ol>
+  </section>
+</main>
+<footer><div class="wrap">
+  <div class="label">Contact</div>
+  <a class="email" href="mailto:hankai.zhang@epfl.ch">hankai.zhang@epfl.ch <svg><use href="#out"/></svg></a>
+  <div class="bottom"><span>Hankai Zhang · Villigen, Switzerland</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<dialog aria-labelledby="detail-title"><button type="button" id="close" aria-label="Close project"><svg><use href="#close"/></svg></button><div id="detail"></div></dialog>
+</body>
+</html>
