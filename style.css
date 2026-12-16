@@ -160,3 +160,23 @@ figcaption button:hover{color:#fff;background:#263659;border-color:#aac9ff}
   #caption{font-size:12px;letter-spacing:.05em}
 }
 @media(max-height:490px){#viewer #artwork{top:41%;width:min(100%,106dvh)}}
+/* Give the selected view most of the screen in the enlarged viewer. */
+#viewer #artwork{width:min(98vw,119dvh,1310px);top:45%}
+#viewer .sample[data-slot="0"]{width:55%}
+#viewer .sample:not([data-slot="0"]){width:18%}
+#viewer .sample[data-slot="1"]{left:13%;top:29%}
+#viewer .sample[data-slot="2"]{left:85%;top:23%}
+#viewer .sample[data-slot="3"]{left:87%;top:71%}
+#viewer .sample[data-slot="4"]{left:15%;top:77%}
+@media(max-aspect-ratio: 1/1){
+  #viewer #artwork{width:min(100vw,78dvh);aspect-ratio:1;top:40%}
+  #viewer #sky{width:135%;height:auto;left:-17.5%}
+  #viewer .sample[data-slot="0"]{width:86%;left:50%;top:45%}
+  #viewer .sample:not([data-slot="0"]){width:20%;top:105%}
+  #viewer .sample[data-slot="1"]{left:14%}
+  #viewer .sample[data-slot="2"]{left:38%}
+  #viewer .sample[data-slot="3"]{left:62%}
+  #viewer .sample[data-slot="4"]{left:86%}
+  #viewer figcaption{bottom:max(5%,calc(50dvh - 76vw - 48px))}
+}
+@media(max-height:490px) and (orientation:landscape){#viewer #artwork{width:min(100%,103dvh);top:41%}}
